@@ -23,8 +23,8 @@
       "MJD",
       "fiber_ID"
     ],
-    "extraction_time_seconds": 0.1773,
-    "timestamp": "2026-12-01T15:49:47.602777"
+    "extraction_time_seconds": 0.1648,
+    "timestamp": "2026-12-01T16:13:14.143774"
   },
   "transform": {
     "initial_rows": 100000,
@@ -39,7 +39,7 @@
       "Computed 3D cosmological spatial coordinates (pos_x_spatial, pos_y_spatial, pos_z_spatial).",
       "Dropped 'rerun_ID' (zero variance constant 301)."
     ],
-    "transformation_time_seconds": 0.5801,
+    "transformation_time_seconds": 0.5858,
     "outlier_counts": {
       "u": 55,
       "g": 98,
@@ -54,7 +54,7 @@
     "csv_path": "C:\\Users\\ramir\\Documents\\ESCOM\\Septimo Semestre\\big data\\proyectoFinal\\data\\processed\\sdss_cleaned.csv",
     "csv_size_mb": 34.53,
     "compression": "snappy",
-    "load_time_seconds": 9.0846,
-    "timestamp": "2026-12-01T15:49:57.268474"
+    "load_time_seconds": 8.8305,
+    "timestamp": "2026-12-01T16:13:23.561022"
   }
 }

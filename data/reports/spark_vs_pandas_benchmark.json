@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-01T09:49:30Z",
+  "timestamp": "2026-12-01T10:14:06Z",
   "dataset_rows": 100000,
   "pandas": {
     "engine": "Pandas (Single-thread in-memory)",
     "rows_processed": 99999,
     "columns_count": 22,
-    "load_time_seconds": 0.1879,
-    "transform_and_agg_time_seconds": 0.1042,
-    "total_time_seconds": 0.2921,
+    "load_time_seconds": 0.1819,
+    "transform_and_agg_time_seconds": 0.0931,
+    "total_time_seconds": 0.275,
     "memory_mb": 18.04,
     "results_summary": {
       "GALAXY": {
@@ -39,10 +39,10 @@
   "pyspark": {
     "engine": "Apache PySpark (Distributed DataFrame API)",
     "rows_processed": 99999,
-    "spark_init_time_seconds": 5.4027,
-    "load_time_seconds": 5.4123,
-    "transform_and_agg_time_seconds": 1.3217,
-    "total_time_seconds": 12.1367,
+    "spark_init_time_seconds": 11.3133,
+    "load_time_seconds": 21.1025,
+    "transform_and_agg_time_seconds": 6.7013,
+    "total_time_seconds": 39.1171,
     "results_summary": {
       "STAR": {
         "count": 21593,
