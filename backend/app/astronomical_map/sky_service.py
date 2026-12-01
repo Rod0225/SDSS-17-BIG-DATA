@@ -80,7 +80,7 @@ class SkyService:
         points_data = []
         for i, (_, row) in enumerate(sample_slice.iterrows()):
             points_data.append({
-                "id": str(row['obj_ID']),
+                "id": str(int(row['obj_ID'])),
                 "x": round(float(x[i]), 2),
                 "y": round(float(y[i]), 2),
                 "z": round(float(z[i]), 2),
@@ -131,7 +131,7 @@ class SkyService:
             logger.warning(f"Error computing live prediction for detail: {e}")
 
         return {
-            "obj_ID": str(row['obj_ID']),
+            "obj_ID": str(int(row['obj_ID'])),
             "class": str(row['class']),
             "alpha": float(row['alpha']),
             "delta": float(row['delta']),

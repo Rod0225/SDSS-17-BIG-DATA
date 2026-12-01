@@ -50,7 +50,18 @@ export const Universe3DView: React.FC = () => {
   const mouseRef = useRef(new THREE.Vector2());
   const animFrameIdRef = useRef<number | null>(null);
   const isDraggingRef = useRef(false);
+  const mouseDownPosRef = useRef({ x: 0, y: 0 });
   const previousMousePositionRef = useRef({ x: 0, y: 0 });
+  const autoRotateRef = useRef(autoRotate);
+  const pointsRef = useRef<AstronomicalPoint[]>(points);
+
+  useEffect(() => {
+    autoRotateRef.current = autoRotate;
+  }, [autoRotate]);
+
+  useEffect(() => {
+    pointsRef.current = points;
+  }, [points]);
 
   // High-contrast color mapping for projectors
   const COLOR_STAR = useMemo(() => new THREE.Color(0x0284c7), []);    // Deep Sky Blue
@@ -132,7 +143,7 @@ export const Universe3DView: React.FC = () => {
     const animate = () => {
       animFrameIdRef.current = requestAnimationFrame(animate);
 
-      if (autoRotate && !isDraggingRef.current && sceneRef.current) {
+      if (autoRotateRef.current && !isDraggingRef.current && sceneRef.current) {
         sceneRef.current.rotation.y += 0.0015;
       }
 
@@ -145,6 +156,7 @@ export const Universe3DView: React.FC = () => {
 
     const onMouseDown = (e: MouseEvent) => {
       isDraggingRef.current = true;
+      mouseDownPosRef.current = { x: e.clientX, y: e.clientY };
       previousMousePositionRef.current = { x: e.clientX, y: e.clientY };
     };
 
@@ -175,17 +187,28 @@ export const Universe3DView: React.FC = () => {
       cameraRef.current.position.z = Math.max(20, Math.min(cameraRef.current.position.z, 1000));
     };
 
-    const onClick = async () => {
+    const onClick = async (e: MouseEvent) => {
+      const dx = e.clientX - mouseDownPosRef.current.x;
+      const dy = e.clientY - mouseDownPosRef.current.y;
+      if (Math.hypot(dx, dy) > 5) return;
+
       if (!pointsMeshRef.current || !cameraRef.current) return;
 
-      raycasterRef.current.params.Points.threshold = 4.0;
+      raycasterRef.current.params.Points.threshold = 4.5;
       raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
       const intersects = raycasterRef.current.intersectObject(pointsMeshRef.current);
 
       if (intersects.length > 0) {
         const index = intersects[0].index;
-        if (index !== undefined && points[index]) {
-          const pt = points[index];
+        const currentPoints = pointsRef.current;
+        if (index !== undefined && currentPoints[index]) {
+          const pt = currentPoints[index];
+          const objId = String(pt.id);
+          window.open(
+            `https://skyserver.sdss.org/dr20/VisualTools/explore/summary?id=${objId}`,
+            '_blank',
+            'noopener,noreferrer'
+          );
           setDetailLoading(true);
           try {
             const detail = await api.getObjectDetail(pt.id);
